@@ -40,7 +40,7 @@ final/
 
 ### C. 公開する → cs61_publish.ipynb
 
-学習後に実行。HF にモデルカードを作り、GitHub `y-ohtani/100_rag-test` にコード一式を push、重みを Release に添付する。シークレット `HF_TOKEN` と `GITHUB_TOKEN`（classic PAT・`repo` スコープ）が必要。`PACKAGE_DIR` を実際のフォルダに合わせること。
+学習後に実行。HF にモデルカードを作り、GitHub `Ohtani-y/100_rag-test` にコード一式を push、重みを Release に添付する。シークレット `HF_TOKEN` と `GITHUB_TOKEN`（classic PAT・`repo` スコープ）が必要。`PACKAGE_DIR` を実際のフォルダに合わせること。
 
 ## 環境
 
@@ -59,5 +59,5 @@ final/
 
 ## GitHub
 
-- リポジトリ: `y-ohtani/100_rag-test`（private）… コード一式（このパッケージ）
+- リポジトリ: `Ohtani-y/100_rag-test`（private）… コード一式（このパッケージ）
 - Release: `v1.0.0` … `reader-fp16.zip` / `judge-fp16.zip`（fp16 重み）
