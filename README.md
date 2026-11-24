@@ -1,6 +1,8 @@
 # 100_rag パッケージ — 最終提出モデル（run061 / 199.5 点）
 
-**2 本立て**: 提出用ノートブックと、モデルを作るためのノートブック群。公開用に `cs61_publish.ipynb` もある。
+**2 本立て**: 提出用ノートブックと、モデルを作るためのノートブック群。公開用に [`cs61_publish.ipynb`](https://colab.research.google.com/github/Ohtani-y/100_rag-test/blob/main/cs61_publish.ipynb) もある。
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Ohtani-y/100_rag-test/blob/main/cs61_final.ipynb) ← 提出用 `cs61_final.ipynb` を Colab で開く（下のノートブック名もクリックで Colab が開く）
 
 ```
 final/
@@ -30,7 +32,7 @@ final/
 
 ### A. すでにモデルがある（HF に 100_rag-reader / 100_rag-judge がある）→ 提出だけ
 
-`cs61_final.ipynb` を Colab で実行 → `submission.json` を提出。**これだけで OK。**
+[`cs61_final.ipynb`](https://colab.research.google.com/github/Ohtani-y/100_rag-test/blob/main/cs61_final.ipynb) を Colab で実行 → `submission.json` を提出。**これだけで OK。**
 
 ### B. モデルを一から作る → train/ を番号順に実行
 
@@ -38,23 +40,24 @@ final/
 
 | 順 | ファイル | 作るもの |
 |---|---|---|
-| 1 | `cs61_build_evalsets.ipynb` | 問題集・答えデータの土台 |
-| 2 | `cs61_build_autowiki.ipynb` | autowiki プール + trainq_v1 問題集 |
-| 3〜6 | `cs61_data_trainq_v2_s1〜s4.ipynb` | 1 記事問題の学習データ ×4 |
-| 7 | `cs61_data_judgeq_v1.ipynb` | Judge の学習データ |
-| 8 | `cs61_train_100rag_judge.ipynb` | **100_rag-judge を学習** |
-| 9 | `cs61_data_judgeq_v1_run060.ipynb` | reader 用データ（100_rag-judge が必要） |
-| 10 | `cs61_train_100rag_reader.ipynb` | **100_rag-reader を学習**（土台から一発） |
-| 11 | `cs61_final.ipynb` | 提出 |
+| 1 | [`cs61_build_evalsets.ipynb`](https://colab.research.google.com/github/Ohtani-y/100_rag-test/blob/main/train/cs61_build_evalsets.ipynb) | 問題集・答えデータの土台 |
+| 2 | [`cs61_build_autowiki.ipynb`](https://colab.research.google.com/github/Ohtani-y/100_rag-test/blob/main/train/cs61_build_autowiki.ipynb) | autowiki プール + trainq_v1 問題集 |
+| 3〜6 | [`cs61_data_trainq_v2_s1.ipynb`](https://colab.research.google.com/github/Ohtani-y/100_rag-test/blob/main/train/cs61_data_trainq_v2_s1.ipynb) / [`cs61_data_trainq_v2_s2.ipynb`](https://colab.research.google.com/github/Ohtani-y/100_rag-test/blob/main/train/cs61_data_trainq_v2_s2.ipynb) / [`cs61_data_trainq_v2_s3.ipynb`](https://colab.research.google.com/github/Ohtani-y/100_rag-test/blob/main/train/cs61_data_trainq_v2_s3.ipynb) / [`cs61_data_trainq_v2_s4.ipynb`](https://colab.research.google.com/github/Ohtani-y/100_rag-test/blob/main/train/cs61_data_trainq_v2_s4.ipynb) | 1 記事問題の学習データ ×4 |
+| 7 | [`cs61_data_judgeq_v1.ipynb`](https://colab.research.google.com/github/Ohtani-y/100_rag-test/blob/main/train/cs61_data_judgeq_v1.ipynb) | Judge の学習データ |
+| 8 | [`cs61_train_100rag_judge.ipynb`](https://colab.research.google.com/github/Ohtani-y/100_rag-test/blob/main/train/cs61_train_100rag_judge.ipynb) | **100_rag-judge を学習** |
+| 9 | [`cs61_data_judgeq_v1_run060.ipynb`](https://colab.research.google.com/github/Ohtani-y/100_rag-test/blob/main/train/cs61_data_judgeq_v1_run060.ipynb) | reader 用データ（100_rag-judge が必要） |
+| 10 | [`cs61_train_100rag_reader.ipynb`](https://colab.research.google.com/github/Ohtani-y/100_rag-test/blob/main/train/cs61_train_100rag_reader.ipynb) | **100_rag-reader を学習**（土台から一発） |
+| 11 | [`cs61_final.ipynb`](https://colab.research.google.com/github/Ohtani-y/100_rag-test/blob/main/cs61_final.ipynb) | 提出 |
 
 > 順序の要点: **8（judge）→ 9（run060 データ）→ 10（reader）**。両モデルとも土台 `Qwen/Qwen3.5-0.8B` から一度に学習する。
 
 ### C. 公開する → cs61_publish.ipynb
 
-学習後に実行。HF にモデルカードを作り、GitHub `Ohtani-y/100_rag-test` にコード一式を push、重みを Release に添付する。シークレット `HF_TOKEN` と `GITHUB_TOKEN`（classic PAT・`repo` スコープ）が必要。`PACKAGE_DIR` を実際のフォルダに合わせること。
+[`cs61_publish.ipynb`](https://colab.research.google.com/github/Ohtani-y/100_rag-test/blob/main/cs61_publish.ipynb) を学習後に実行。HF にモデルカードを作り、GitHub `Ohtani-y/100_rag-test` にコード一式を push、重みを Release に添付する。シークレット `HF_TOKEN` と `GITHUB_TOKEN`（classic PAT・`repo` スコープ）が必要。`PACKAGE_DIR` を実際のフォルダに合わせること。
 
 ## 環境
 
+- リポジトリが private なので、Colab で初めて開くときは GitHub へのアクセス許可（private リポジトリを含める）を求められる
 - Colab（T4 GPU / バージョン 2026.07）、シークレット `HF_TOKEN`（+公開時は `GITHUB_TOKEN`）、Drive マウント
 - `code/` の `.py` を Drive の所定の場所へ置く:
   - `code/train/*.py` → `LLM講座最終コンペ_work/base/train/`
